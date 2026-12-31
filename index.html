@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClockPractice - Offline Printable Telling Time Worksheets</title>
+<meta name="description" content="Make printable telling time worksheets offline: read analog clocks, draw the hands, or circle the right digital time. Hour to exact minute levels, answer key included. Letter or A4. No account. USD 6.99 one-time purchase.">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#1e3a5f">
+<link rel="stylesheet" href="./styles.css">
+<style id="pageRule">@page { size: Letter portrait; margin: 0; }</style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar no-print">
+    <div>
+      <h1>ClockPractice</h1>
+      <p class="tagline">Pick a level, choose read, draw or circle, print the sheet — answers on their own page.</p>
+    </div>
+    <p class="price">USD 6.99 one-time purchase (Microsoft Store) - No subscription</p>
+  </header>
+  <div class="layout">
+    <section class="panel controls no-print" aria-labelledby="setupHeading">
+      <h2 id="setupHeading">1 - Level and questions</h2>
+      <label class="field" for="titleInput">Sheet title
+        <input id="titleInput" type="text" maxlength="40" value="Telling Time Practice">
+      </label>
+      <div class="meta-grid">
+        <label class="field" for="precisionSelect">Time level
+          <select id="precisionSelect">
+            <option value="hour">O'clock only</option>
+            <option value="half">Hour and half hour</option>
+            <option value="quarter" selected>Quarter hours</option>
+            <option value="fives">Five-minute steps</option>
+            <option value="exact">Exact minute</option>
+          </select>
+        </label>
+        <label class="field" for="modeSelect">Question type
+          <select id="modeSelect">
+            <option value="read" selected>Read the clock and write the time</option>
+            <option value="draw">Draw the hands</option>
+            <option value="circle">Circle the right time</option>
+            <option value="mixed">Mixed types</option>
+          </select>
+        </label>
+      </div>
+      <div class="meta-grid">
+        <label class="field" for="countSelect">Clocks
+          <select id="countSelect">
+            <option value="4">4</option>
+            <option value="6" selected>6</option>
+            <option value="9">9</option>
+            <option value="12">12</option>
+            <option value="18">18</option>
+            <option value="24">24</option>
+          </select>
+        </label>
+        <label class="field" for="columnsSelect">Columns
+          <select id="columnsSelect">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+          </select>
+        </label>
+      </div>
+      <div class="meta-grid">
+        <label class="field" for="seedInput">Seed (same seed = same worksheet)
+          <input id="seedInput" type="number" min="0" max="999999999" step="1" value="20270101">
+        </label>
+        <label class="field" for="marginSelect">Margins (mm)
+          <select id="marginSelect">
+            <option value="10" selected>10 mm</option>
+            <option value="15">15 mm</option>
+            <option value="20">20 mm</option>
+          </select>
+        </label>
+      </div>
+      <div class="field">
+        <span class="field-label">Worksheet set</span>
+        <button id="newSetBtn" type="button" class="wide-btn">New set (next seed)</button>
+      </div>
+      <label class="field check" for="numbersCheck">
+        <input id="numbersCheck" type="checkbox" checked> Show numbers 1 to 12 on the clocks
+      </label>
+      <label class="field check" for="stepsCheck">
+        <input id="stepsCheck" type="checkbox"> Show minute ticks (5, 10, 15... minutes)
+      </label>
+      <label class="field check" for="nameLineCheck">
+        <input id="nameLineCheck" type="checkbox" checked> Name and date line at the top of page 1
+      </label>
+      <label class="field check" for="keyCheck">
+        <input id="keyCheck" type="checkbox" checked> Answer key pages after the questions
+      </label>
+      <p id="formError" class="error" hidden></p>
+      <p id="sheetInfo" class="hint"></p>
+      <p class="hint">Every clock on one sheet shows a different time, and the same seed rebuilds the same sheet. Print at 100% (Actual size) - not Fit to Page. Nothing is uploaded or saved; reloading starts again.</p>
+    </section>
+    <section class="panel preview-panel" aria-labelledby="printHeading">
+      <div class="no-print">
+        <h2 id="printHeading">2 - Print</h2>
+        <div class="meta-grid">
+          <label class="field" for="paperSelect">Paper
+            <select id="paperSelect">
+              <option value="Letter" selected>US Letter</option>
+              <option value="A4">A4</option>
+            </select>
+          </label>
+          <label class="field" for="orientationSelect">Orientation
+            <select id="orientationSelect">
+              <option value="portrait" selected>Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </label>
+        </div>
+        <div class="row"><button id="printBtn" class="primary" type="button">Print / Save as PDF</button></div>
+        <p class="hint">Print at 100%. The preview below is exactly what prints; answer key pages follow the questions.</p>
+      </div>
+      <div id="sheet" class="sheet" data-orientation="portrait" data-paper="Letter"></div>
+      <p class="hint no-print">Preview below is exactly what prints. Long sets continue on page 2 and beyond.</p>
+    </section>
+  </div>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>
